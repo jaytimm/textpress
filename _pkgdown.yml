@@ -1,1 +1,10 @@
 url: https://jaytimm.github.io/textpress
+
+navbar:
+  structure:
+    left: [reference, vignette, news]
+    right: [search, github]
+  components:
+    vignette:
+      text: Vignette
+      href: https://jtimm.net/packages/textpress.html

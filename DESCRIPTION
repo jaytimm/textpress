@@ -32,7 +32,8 @@ Suggests:
     SnowballC (>= 0.7.0),
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
-Config/Needs/website: DT, dplyr
-URL: https://github.com/jaytimm/textpress, https://jaytimm.github.io/textpress/
+URL: https://jtimm.net/packages/textpress.html,
+    https://github.com/jaytimm/textpress,
+    https://jaytimm.github.io/textpress/
 BugReports: https://github.com/jaytimm/textpress/issues
 Config/roxygen2/version: 8.0.0

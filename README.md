@@ -129,14 +129,11 @@ corpus class.
 
 ---
 
-## Vignettes
+## Vignette
 
-- [Web data](https://jaytimm.github.io/textpress/articles/web-data.html) -- `fetch_rss()` + `read_urls()`
-- [Basic NLP](https://jaytimm.github.io/textpress/articles/basic-nlp.html) -- sentence splitting, tokenization, span-aware casting
-- [Wikipedia data](https://jaytimm.github.io/textpress/articles/wiki-data.html) -- `fetch_wiki_urls()` + `fetch_wiki_refs()`
-- [Abbreviations](https://jaytimm.github.io/textpress/articles/abbreviations.html) -- `util_find_abbreviations()`, abbreviation-aware dictionary search
-- [Regex search](https://jaytimm.github.io/textpress/articles/regex-search.html) -- `search_regex()`, KWIC
-- [Semantic search](https://jaytimm.github.io/textpress/articles/semantic-search.html) -- RAG pipeline: embeddings, BM25, hybrid RRF retrieval, LLM extraction
+The consolidated package vignette runs weekly against the CRAN release, live RSS/Wikipedia endpoints, and local embeddings:
+
+- [textpress live vignette](https://jtimm.net/packages/textpress.html) -- bundled RSS catalogs, Wikipedia discovery, `read_urls()`, sentence/token/chunk NLP, abbreviation-aware dictionary search, regex/KWIC, BM25, semantic search, and hybrid RRF retrieval
 
 ---
 
