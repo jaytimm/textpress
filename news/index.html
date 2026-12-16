@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">textpress</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.1.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.1.3</span>
       </span>
     </div>
 
@@ -51,10 +51,25 @@
     </div>
 
     <div class="section level2">
-<h2 class="page-header" data-toc-text="development version" id="textpress-development-version">textpress (development version)<a class="anchor" aria-label="anchor" href="#textpress-development-version"></a></h2>
+<h2 class="page-header" data-toc-text="1.1.3" id="textpress-113">textpress 1.1.3<a class="anchor" aria-label="anchor" href="#textpress-113"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-1-1-3">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-1-3"></a></h3>
+<ul><li>
+<code><a href="../reference/nlp_roll_chunks.html">nlp_roll_chunks()</a></code> now includes every unit within <code>context_size</code> of a chunk. Previously, for <code>context_size</code> greater than 1, it added only the units exactly <code>context_size</code> positions away and skipped those in between (with <code>context_size = 2</code>, sentence 3 got sentences 1 and 5 but not 2 and 4). Results for <code>context_size = 1</code> are unchanged.</li>
+<li>
+<code><a href="../reference/nlp_split_sentences.html">nlp_split_sentences()</a></code> now returns sentence text verbatim from the input. A citation marker placed before end punctuation (<code>"well [1]."</code>) was previously returned reordered (<code>"well .[1]"</code>). Sentences are also trimmed of surrounding whitespace, with <code>start</code> and <code>end</code> adjusted so that <code>substr(text, start, end)</code> on the source row reproduces each sentence exactly. Empty or missing texts now produce no rows.</li>
+<li>
+<code><a href="../reference/read_urls.html">read_urls()</a></code> repairs text from sites that serve UTF-8 under the wrong charset label, so <code>don’t</code> no longer arrives as <code>donâ€™t</code>. Only strings with that signature are changed, and only when the repair yields valid UTF-8.</li>
+<li>
+<code><a href="../reference/search_regex.html">search_regex()</a></code> returns an empty table with the usual columns when nothing matches, as <code><a href="../reference/search_dict.html">search_dict()</a></code> already did. It previously returned <code>NULL</code>.</li>
+<li>Added tests for <code><a href="../reference/nlp_split_sentences.html">nlp_split_sentences()</a></code>, <code><a href="../reference/nlp_roll_chunks.html">nlp_roll_chunks()</a></code>, and the four <code>search_*()</code> functions.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="other-changes-1-1-3">Other changes<a class="anchor" aria-label="anchor" href="#other-changes-1-1-3"></a></h3>
 <ul><li>Vignettes are now site-only articles on the pkgdown website and are no longer shipped with the package. <code>knitr</code>, <code>rmarkdown</code>, <code>DT</code> and <code>dplyr</code> are no longer suggested dependencies.</li>
 <li>News examples draw on outlets from the bundled <code>rss_politics</code> catalog.</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.1.2" id="textpress-112">textpress 1.1.2<small>2026-11-26</small><a class="anchor" aria-label="anchor" href="#textpress-112"></a></h2>
 <div class="section level3">
