@@ -107,6 +107,10 @@ read_urls <- function(x,
 
   full <- data.table::rbindlist(results)
   full[, doc_id := discovery$doc_id[match(url, discovery$url)]]
+  if (nrow(full)) {
+    full[, text := .repair_mojibake(text)]
+    if ("h1_title" %in% names(full)) full[, h1_title := .repair_mojibake(h1_title)]
+  }
 
   scraped <- full[, .(scraped_h1_title = h1_title[1L]), by = url]
   if ("date" %in% names(full)) {
@@ -487,4 +491,27 @@ read_urls <- function(x,
   }
 
   data.frame(date = NA_character_, source = NA_character_, stringsAsFactors = FALSE)
+}
+
+# Repair UTF-8 text that a site served under the wrong charset label, so that
+# its bytes were decoded as Latin-1 or Windows-1252 ("don\u00e2\u0080\u0099t",
+# "don\u00e2\u20ac\u2122t" for "don't"). Only strings carrying that signature are
+# touched, and a repair is kept only if it yields valid UTF-8; anything else is
+# returned unchanged.
+.repair_mojibake <- function(x) {
+  if (!is.character(x)) return(x)
+  sig <- "[\u00c2-\u00f4][\u0080-\u00bf\u20ac\u201a\u0192\u201e\u2026\u2020\u2021\u02c6\u2030\u0160\u2039\u0152\u017d\u2018\u2019\u201c\u201d\u2022\u2013\u2014\u02dc\u2122\u0161\u203a\u0153\u017e\u0178]"
+  bad <- !is.na(x) & grepl(sig, x, perl = TRUE)
+  if (!any(bad)) return(x)
+  fixed <- x[bad]
+  for (from in c("latin1", "windows-1252")) {
+    todo <- which(fixed == x[bad])
+    if (!length(todo)) break
+    raw <- iconv(fixed[todo], from = "UTF-8", to = from)
+    ok <- !is.na(raw) & validUTF8(raw)
+    Encoding(raw) <- "UTF-8"
+    fixed[todo[ok]] <- raw[ok]
+  }
+  x[bad] <- fixed
+  x
 }

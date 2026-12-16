@@ -37,11 +37,11 @@ nlp_roll_chunks <- function(corpus,
   corpus[, chunk_id := paste0(chunk_id, ".", ceiling(as.integer(get(chunk_level)) / chunk_size)),
      by = grouping_vars]
 
-  neighbors_dt <- corpus[, .(neighbor_id = c(
-    as.integer(get(chunk_level)) - context_size,
-    as.integer(get(chunk_level)),
-    as.integer(get(chunk_level)) + context_size
-  )), by = c("chunk_id", grouping_vars)]
+  # Every unit within context_size of each unit in the chunk
+  offsets <- seq.int(-as.integer(context_size), as.integer(context_size))
+  neighbors_dt <- corpus[, .(neighbor_id = as.vector(outer(
+    offsets, as.integer(get(chunk_level)), "+"
+  ))), by = c("chunk_id", grouping_vars)]
 
   neighbors_dt <- unique(neighbors_dt)
   # Ensure join type matches corpus's chunk_level (often integer from nlp_split_sentences)

@@ -23,4 +23,8 @@ Data.table with \code{by} columns, \code{sentence_id}, \code{text}, \code{start}
 \description{
 Refine blocks into individual sentences. Splits text into sentences with
 accurate start/end offsets; handles abbreviations (Wikipedia and web optimized).
+Sentence text is taken verbatim from the input, trimmed of surrounding
+whitespace, so \code{substr(text, start, end)} on the source row returns it
+exactly (when a \code{paragraph_id} column is present, offsets refer to the
+unit's paragraphs joined by single spaces). Empty or missing texts produce no rows.
 }

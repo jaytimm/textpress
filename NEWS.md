@@ -1,4 +1,27 @@
-# textpress (development version)
+# textpress 1.1.3
+
+## Bug fixes
+
+- `nlp_roll_chunks()` now includes every unit within `context_size` of a
+  chunk. Previously, for `context_size` greater than 1, it added only the
+  units exactly `context_size` positions away and skipped those in between
+  (with `context_size = 2`, sentence 3 got sentences 1 and 5 but not 2 and 4).
+  Results for `context_size = 1` are unchanged.
+- `nlp_split_sentences()` now returns sentence text verbatim from the input.
+  A citation marker placed before end punctuation (`"well [1]."`) was
+  previously returned reordered (`"well .[1]"`). Sentences are also trimmed
+  of surrounding whitespace, with `start` and `end` adjusted so that
+  `substr(text, start, end)` on the source row reproduces each sentence
+  exactly. Empty or missing texts now produce no rows.
+- `read_urls()` repairs text from sites that serve UTF-8 under the wrong
+  charset label, so `don’t` no longer arrives as `donâ€™t`. Only strings with
+  that signature are changed, and only when the repair yields valid UTF-8.
+- `search_regex()` returns an empty table with the usual columns when nothing
+  matches, as `search_dict()` already did. It previously returned `NULL`.
+- Added tests for `nlp_split_sentences()`, `nlp_roll_chunks()`, and the four
+  `search_*()` functions.
+
+## Other changes
 
 - Vignettes are now site-only articles on the pkgdown website and are no
   longer shipped with the package. `knitr`, `rmarkdown`, `DT` and `dplyr` are

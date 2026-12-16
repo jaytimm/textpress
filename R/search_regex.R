@@ -34,7 +34,12 @@ search_regex <- function(corpus,
   # Count hits per row to expand the table correctly
   hit_counts <- vapply(locs, function(x) if(is.matrix(x)) nrow(x) else 0L, integer(1))
 
-  if (sum(hit_counts) == 0) return(NULL)
+  if (sum(hit_counts) == 0) {
+    empty <- results_dt[0L, ..by]
+    empty[, `:=`(id = character(), text = character(), start = integer(),
+                 end = integer(), pattern = character())]
+    return(empty[, c("id", by, "text", "start", "end", "pattern"), with = FALSE])
+  }
 
   # Expand the corpus rows to match the number of hits
   results <- results_dt[rep(seq_len(.N), hit_counts)]

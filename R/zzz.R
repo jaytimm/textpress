@@ -23,7 +23,7 @@ utils::globalVariables(c(
 ))
 
 
-utils::globalVariables(c("dummy", "text", "."))
+utils::globalVariables(c("dummy", "text", ".", "masked_text"))
 
 
 .hollrEnv <- new.env(parent = emptyenv())
